@@ -1,0 +1,10 @@
+data/raw/*
+!data/raw/.gitkeep
+target/
+project/target/
+.bsp/
+.idea/
+.bloop/
+.metals/
+.vscode/
+data/pi_movies_complete.csv

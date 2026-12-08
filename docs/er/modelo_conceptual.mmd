@@ -1,0 +1,89 @@
+erDiagram
+    COLLECTION |o--|{ MOVIE : "agrupa"
+    MOVIE }|--o{ GENRE : "se_clasifica_en"
+    MOVIE }|--o{ PRODUCTION_COMPANY : "es_producida_por"
+    MOVIE }|--o{ COUNTRY : "se_produce_en"
+    MOVIE }|--o{ LANGUAGE : "habla"
+    LANGUAGE ||--o{ MOVIE : "es_idioma_original_de"
+    MOVIE }|--o{ KEYWORD : "se_etiqueta_con"
+    MOVIE ||--o{ CAST_CREDIT : "tiene_reparto"
+    PERSON ||--o{ CAST_CREDIT : "actua"
+    MOVIE ||--o{ CREW_CREDIT : "tiene_equipo"
+    PERSON ||--o{ CREW_CREDIT : "trabaja"
+    APP_USER ||--o{ RATING : "emite"
+    MOVIE ||--o{ RATING : "recibe"
+
+    MOVIE {
+        int movie_id PK "id"
+        string imdb_id UK "tt digitos, nulable"
+        string title
+        string original_title
+        string overview
+        string tagline "nulable"
+        string homepage "nulable"
+        string poster_path "nulable"
+        date release_date "nulable"
+        int runtime_min "nulable, 0 = desconocido"
+        bigint budget "nulable, 0 = desconocido"
+        bigint revenue "nulable, 0 = desconocido"
+        decimal popularity
+        decimal vote_average
+        int vote_count
+        string status "catalogo cerrado, nulable"
+        boolean adult
+        boolean video
+        int collection_id FK "nulable"
+        string original_language_code FK
+    }
+    COLLECTION {
+        int collection_id PK
+        string name
+        string poster_path
+        string backdrop_path
+    }
+    GENRE {
+        int genre_id PK
+        string name
+    }
+    PRODUCTION_COMPANY {
+        int company_id PK
+        string name
+    }
+    COUNTRY {
+        string iso_3166_1 PK
+        string name
+    }
+    LANGUAGE {
+        string iso_639_1 PK
+        string name
+    }
+    KEYWORD {
+        int keyword_id PK
+        string name
+    }
+    PERSON {
+        int person_id PK
+        string name
+        int gender
+        string profile_path
+    }
+    CAST_CREDIT {
+        string credit_id PK
+        int cast_id
+        string character
+        int cast_order
+    }
+    CREW_CREDIT {
+        string credit_id PK
+        string department
+        string job
+    }
+    APP_USER {
+        int user_id PK
+    }
+    RATING {
+        int user_id PK, FK
+        int movie_id PK, FK
+        decimal rating
+        bigint rating_timestamp
+    }
